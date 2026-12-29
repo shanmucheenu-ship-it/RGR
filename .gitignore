@@ -1,0 +1,49 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+*.local
+
+# Environment variables (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+
+# Local SQLite databases & backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.backup
+*.audit-backup
+*.final-backup
+*.pre-whatsapp-backup
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Security audit / QA scratch & external tools
+shannon-main/
+qa-e2e/
+screenshots/
+e2e-results.json
+run-e2e.mjs
+verify-return-alerts.mjs
+
+# Raw unused video sources (served videos live in RGR/public/)
+RGR/Cam intro.mp4
+RGR/Camera_loading_film_animation_da8f28f3.mp4
+RGR/Exploded_view_camera_animation_20261025121740.mp4
+
+# IDE / OS
+.taste-skill/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
