@@ -56,6 +56,9 @@ export async function runSeed() {
     console.log(`Seeded ${equipmentItems.length} equipment items.`)
   }
 
+  // Never insert demo reservations into the live rental calendar.
+  if (process.env.VERCEL || ENV.NODE_ENV === 'production') return
+
   // 3. Seed Sample Bookings if empty
   const bookingCount = await db.execute('SELECT COUNT(*) as count FROM bookings')
   if (Number(bookingCount.rows[0].count) === 0) {
