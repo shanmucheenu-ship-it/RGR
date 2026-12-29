@@ -1048,7 +1048,13 @@ export default function BookingPage() {
                       <div className="border-t border-[#2A2A2A] pt-3 flex justify-between items-baseline">
                         <div>
                           <span className="text-xs text-[#888888] uppercase tracking-wider block font-semibold">Total Amount</span>
-                          <span className="text-[10px] text-[#666666]">No advance payment</span>
+                          <span className="text-[10px] text-[#666666]">
+                            {rentalDays > 3
+                              ? '3 days advance required (3+ days)'
+                              : grandTotal > 2000
+                                ? '50% advance required (> ₹2,000)'
+                                : 'No advance payment*'}
+                          </span>
                         </div>
                         <div className="text-2xl font-black text-[#F5B82E] font-mono">
                           ₹{grandTotal.toLocaleString('en-IN')}
@@ -1068,7 +1074,11 @@ export default function BookingPage() {
                           className="mt-0.5 accent-[#F5B82E] w-4 h-4 rounded"
                         />
                         <span className="text-[11px] leading-snug">
-                          I agree to present my original ID and follow store rental guidelines.
+                          I agree to present my original IDs (Passport: 1, DL: 2, Without DL: 3) and follow{' '}
+                          <Link to="/rules" target="_blank" className="text-[#F5B82E] underline hover:text-[#FAD06C]">
+                            Terms &amp; Conditions
+                          </Link>
+                          .
                         </span>
                       </label>
 
