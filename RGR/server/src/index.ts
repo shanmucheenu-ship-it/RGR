@@ -71,6 +71,49 @@ app.use(
 )
 app.use(express.urlencoded({ extended: true, limit: '10mb' }))
 
+// Share one initialization per warm instance. Retry after transient failures.
+let initializing: Promise<void> | undefined
+async function initializeDatabase() {
+  if (process.env.VERCEL) {
+    if (!process.env.TURSO_DATABASE_URL || !process.env.TURSO_AUTH_TOKEN ||
+        ENV.TURSO_DATABASE_URL.startsWith('file:') || !process.env.ADMIN_PASSWORD) {
+      throw new Error('Missing remote database or admin configuration')
+    }
+    const schema = await db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='rgr_bootstrap'")
+    if (schema.rows.length) {
+      const ready = await db.execute("SELECT 1 FROM rgr_bootstrap WHERE version=1")
+      if (ready.rows.length) return
+    }
+  }
+  await runMigrations()
+  await runSeed()
+  if (process.env.VERCEL) {
+    await db.execute('CREATE TABLE IF NOT EXISTS rgr_bootstrap (version INTEGER PRIMARY KEY)')
+    await db.execute('INSERT OR IGNORE INTO rgr_bootstrap (version) VALUES (1)')
+  }
+}
+
+export function ensureInitialized() {
+  if (!initializing) {
+    initializing = initializeDatabase().catch(error => {
+      initializing = undefined
+      throw error
+    })
+  }
+  return initializing
+}
+
+app.use('/api', async (_req, res, next) => {
+  if (!process.env.VERCEL) return next()
+  try {
+    await ensureInitialized()
+    next()
+  } catch (error) {
+    console.error('Database initialization failed:', error instanceof Error ? error.message : 'unknown')
+    res.status(503).json({ success: false, message: 'Database unavailable' })
+  }
+})
+
 // Health check
 app.get('/api/health', (_req, res) => {
   res.json({
@@ -138,26 +181,6 @@ app.use((err: any, _req: express.Request, res: express.Response, _next: express.
     success: false,
     message: isCors ? 'CORS policy blocked this origin' : 'Internal server error',
   })
-})
-
-let initialized = false
-export async function ensureInitialized() {
-  if (initialized) return
-  try {
-    await runMigrations()
-    await runSeed()
-    initialized = true
-  } catch (err) {
-    console.error('Initialization error:', err)
-  }
-}
-
-// Lazy initialization for serverless execution
-app.use(async (_req, _res, next) => {
-  if (!initialized && process.env.VERCEL) {
-    await ensureInitialized()
-  }
-  next()
 })
 
 // Initialize DB and Start Server for standalone environments
