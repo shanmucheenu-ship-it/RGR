@@ -15,12 +15,12 @@ export default function Logo({ className, size = 'md', theme = 'dark' }: LogoPro
 
   return (
     <div className={cn('flex items-center gap-3', className)}>
-      {/* Official Gold Camera Logo Emblem */}
+      {/* Official RGR Camera Rental Logo */}
       <img
         src="/rgr-logo.png"
         alt="RGR Camera Rental"
         className={cn(
-          'rounded-full object-cover flex-shrink-0 shadow-lg shadow-[#F5B82E]/25 border border-[#F5B82E]/40 transition-transform duration-200 hover:scale-105',
+          'rounded-full object-contain bg-black flex-shrink-0 shadow-lg shadow-[#F5B82E]/20 border border-[#F5B82E]/40 transition-transform duration-200 hover:scale-105',
           sizes[size].outer
         )}
       />

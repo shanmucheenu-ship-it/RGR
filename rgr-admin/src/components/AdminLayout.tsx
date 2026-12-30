@@ -64,9 +64,11 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       >
         <div className="h-16 px-4 flex items-center justify-between border-b border-white/[0.08]">
           <Link to="/bookings" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-9 h-9 rounded-xl bg-[#F5B82E] text-[#09090B] flex items-center justify-center font-bold text-sm shrink-0">
-              RGR
-            </div>
+            <img
+              src="/rgr-logo.jpg"
+              alt="RGR Camera Rental"
+              className="w-9 h-9 rounded-xl object-contain bg-black border border-[#F5B82E]/30 shrink-0"
+            />
             {!collapsed && (
               <div className="leading-tight">
                 <div className="text-sm font-bold tracking-tight text-[#FAFAFA]">RGR Admin</div>
@@ -143,7 +145,14 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           <div className="fixed inset-0 bg-black/75" onClick={() => setMobileOpen(false)} />
           <div className="relative w-72 max-w-[85vw] bg-[#111113] border-r border-white/10 flex flex-col z-10">
             <div className="h-16 px-4 flex items-center justify-between border-b border-white/[0.08]">
-              <span className="font-bold text-[#F5B82E]">RGR Admin Console</span>
+              <div className="flex items-center gap-2.5">
+                <img
+                  src="/rgr-logo.jpg"
+                  alt="RGR Camera Rental"
+                  className="w-8 h-8 rounded-lg object-contain bg-black border border-[#F5B82E]/30 shrink-0"
+                />
+                <span className="font-bold text-[#F5B82E]">RGR Admin Console</span>
+              </div>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}

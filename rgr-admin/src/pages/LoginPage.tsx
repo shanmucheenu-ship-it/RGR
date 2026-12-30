@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Lock, Mail, Eye, EyeOff, Camera } from 'lucide-react'
+import { Lock, Mail, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { getErrorMessage } from '../lib/api'
 
@@ -41,9 +41,11 @@ export default function LoginPage() {
       />
       <div className="relative w-full max-w-md rounded-2xl bg-[#111113]/90 backdrop-blur-xl border border-white/10 p-6 sm:p-8 shadow-2xl">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-11 h-11 rounded-2xl bg-[#F5B82E] text-[#09090B] flex items-center justify-center font-bold">
-            <Camera className="w-5 h-5" />
-          </div>
+          <img
+            src="/rgr-logo.jpg"
+            alt="RGR Camera Rental"
+            className="w-12 h-12 rounded-2xl object-contain bg-black border border-[#F5B82E]/30 shrink-0"
+          />
           <div>
             <h1 className="text-xl font-bold text-[#FAFAFA]">RGR Admin Console</h1>
             <p className="text-xs text-[#A1A1AA]">Authorized Staff & Owner Portal</p>
